@@ -58,7 +58,7 @@ Everything stays on your machine: one library file and one ledger, both under
 | **Recalls history with updates** | a hit that replaced older states returns them together as one evidence unit (`[lifecycle: ...]`), inside the same character budget |
 | **Keeps the per-turn cost small** | each turn injects a bounded index (≤1.2 KB) of pointers; the model pulls the full text only for what it needs |
 | **Shows what got used** | `usegate.jsonl` records every injected pointer, whether it was expanded, recalled again, or superseded — you can finally see whether the memory is doing anything |
-| **Cleans up after itself** | daily pass: merge duplicates with the model, retire stale state, fold groups, shrink the file |
+| **Cleans up after itself** | daily pass: merge duplicates with the model, retire stale state, fold groups, shrink the file; a merge must preserve numbers, dates, URLs and paths |
 
 ## The three things you'll use most
 

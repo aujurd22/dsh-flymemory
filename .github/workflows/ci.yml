@@ -59,6 +59,10 @@ jobs:
         run: python -m pip install --quiet numpy
       - name: Redaction
         run: python tests/redact_test.py
+      - name: Lifecycle lineage
+        run: python tests/lifecycle_test.py
+      - name: Merge preservation certificate
+        run: python tests/merge_cert_test.py
       - name: Endpoint resolution honours --url and the environment
         run: |
           python - <<'PY'
