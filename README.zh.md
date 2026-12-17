@@ -71,6 +71,7 @@ dsh-flymemory wiki       # 把库导成一份能读的「当前真相」页
 ```bash
 dsh-flymemory dream --window 90          # 把最近 90 分钟蒸馏成能长期用的结论
 dsh-flymemory dream --reorganize         # 每日宏观整理（见下）
+dsh-flymemory dream --components-apply   # 派生 components + groups 侧车索引，不改原始库
 dsh-flymemory organize --apply           # 退役过期状态、合并完全相同文本
 dsh-flymemory vacuum --older-than 30     # 真把文件变小
 ```

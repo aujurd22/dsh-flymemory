@@ -74,6 +74,7 @@ And when you want it to think about itself:
 ```bash
 dsh-flymemory dream --window 90          # distill the last 90 minutes into durable notes
 dsh-flymemory dream --reorganize         # the daily macro pass (see below)
+dsh-flymemory dream --components-apply   # derive components + groups sidecar (raw store untouched)
 dsh-flymemory organize --apply           # retire stale states, collapse exact duplicates
 dsh-flymemory vacuum --older-than 30     # physically shrink the file
 ```

@@ -411,7 +411,9 @@ function dream() {
   for (const name of ['--window', '--min-turns', '--compartment', '--model',
     '--promote', '--shadow-dir', '--merge-limit', '--merge-min-sim',
     '--merge-pool', '--cluster-limit', '--cluster-min-sim', '--cluster-pool',
-    '--reorg-buckets', '--reorg-per-bucket', '--reorg-days']) {
+    '--reorg-buckets', '--reorg-per-bucket', '--reorg-days',
+    '--components-buckets', '--components-per-bucket', '--components-per-entry-chars',
+    '--components-path']) {
     const value = flag(name)
     if (value !== undefined) args.push(name, value)
   }
@@ -425,6 +427,8 @@ function dream() {
   if (has('--merge-apply')) args.push('--merge-apply')
   if (has('--organize')) args.push('--organize')
   if (has('--organize-apply')) args.push('--organize-apply')
+  if (has('--components')) args.push('--components')
+  if (has('--components-apply')) args.push('--components-apply')
   const child = spawnSync(info.pythonExe || 'python', args, { stdio: 'inherit', env })
   process.exit(child.status ?? 1)
 }
