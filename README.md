@@ -129,6 +129,14 @@ Five errors remain: two counting/aggregation cases, two temporal cases, and one
 historical-state query. Raw rows and analysis: `lme_memkernel_eval/RESULTS.md` in the lab
 workspace.
 
+**Full-500 follow-up (same protocol, 2026-12-23):** all 500 LongMemEval-S questions completed:
+**377/500 = 75.40%** (Wilson 95% [71.44%, 78.97%]; macro 5-ability 76.94%). Breakdown:
+single-session-user 97.1%, single-session-assistant 91.1%, knowledge-update 89.7%,
+multi-session 64.7%, temporal-reasoning 66.2%, preference 46.7%, abstention 80.0%.
+Average cost was ~3,752 prompt + 148 completion tokens per question across extract/answer/judge calls.
+MemKernel's self-reported fixed-128KB full-500 result is 67.80%; this is a same-dataset/same-reader/judge
+comparison of our larger-context protocol, **not** a same-byte-budget comparison.
+
 Things it is *not*: smarter than the model, better than reading everything when the
 history is short, or good at guessing your preferences. The full numbers, the protocols
 and the negative results are in [docs/COMPARISON.md](docs/COMPARISON.md) — including

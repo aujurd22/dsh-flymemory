@@ -119,6 +119,14 @@ Windows 上是每天 04:30 的计划任务；其它系统一行 cron：
 两类计数/聚合、两类时间题、一个历史状态题。原始行与分析见 lab workspace 的
 `lme_memkernel_eval/RESULTS.md`。
 
+**Full-500 正式规模（同协议，2026-12-23）**：500 题全部跑完，**377/500 = 75.40%**
+（Wilson 95% [71.44%, 78.97%]，5 能力 macro 76.94%）。分类：single-session-user 97.1%、
+single-session-assistant 91.1%、knowledge-update 89.7%、multi-session 64.7%、
+temporal-reasoning 66.2%、preference 46.7%、abstention 80.0%。平均每题约
+3,752 prompt + 148 completion tokens（extract/answer/judge 三次调用）。MemKernel 自报
+严格 128KB 固定存储为 67.80%；这里是同数据、同 reader/judge 下我们更大上下文协议的准确率，
+**不是同字节预算对比**。
+
 它**不是**什么：不比模型更聪明，历史很短时不如直接全塞进去，也不擅长猜你的偏好。
 完整数字、协议和我们自己**证伪掉的**结论都在 [docs/COMPARISON.md](docs/COMPARISON.md)。
 
