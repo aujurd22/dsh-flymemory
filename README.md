@@ -139,6 +139,8 @@ comparison of our larger-context protocol, **not** a same-byte-budget comparison
 
 **Routed protocol v5 research (2026-12-23):** routing advice, temporal, and factual questions to different answer protocols raised the combined full-500 score to **409/500 = 81.80%** (Wilson 95% [78.18%, 84.94%]; 496/500 measured plus 4 baseline-PASS assumptions). Components: preference-mode prompt took preference 14/30 → 26/30 (router TP 30, FP 0); temporal event/date-table prompt took temporal 88/133 → 105/133, and on 39 extra non-temporal questions matched by the temporal router 30 → 33; an independent abstention verifier gate raised abs 24/30 → 29/30 while keeping 60/60 non-abs controls unchanged. The full routed result includes a separate verifier call beyond the default plugin prompt. `EXTRACT_PROTOCOL` now includes the advice, near-match abstention, and temporal-table guidance.
 
+**External check — LoCoMo10 (frozen v5, 2026-12-23):** on a stratified 100-QA sample (same `deepseek-v4.1-flash` reader and MemKernel LoCoMo judge prompts), baseline v4 scored **62/100 = 62.0%** and routed v5 scored **61/100 = 61.0%** (0 gains, 1 regression: a Cat5 adversarial question misrouted to the preference path). The LongMemEval-S routed gain did **not** transfer to LoCoMo; treat 81.8% as an in-sample result. LongMemEval-V2 small was not run (different UI-trajectory harness/evaluators).
+
 Things it is *not*: smarter than the model, better than reading everything when the
 history is short, or good at guessing your preferences. The full numbers, the protocols
 and the negative results are in [docs/COMPARISON.md](docs/COMPARISON.md) — including

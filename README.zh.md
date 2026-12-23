@@ -129,6 +129,8 @@ temporal-reasoning 66.2%、preference 46.7%、abstention 80.0%。平均每题约
 
 **路由协议 v5 研究结果（2026-12-23）**：把建议/时间/事实问题路由到不同回答协议后，full-500 合并成绩 **409/500 = 81.80%**（Wilson 95% [78.18%, 84.94%]；496/500 实测，4 道按基线 PASS 假定）。组件：preference 专用模式 14/30→26/30（文本 router TP 30、FP 0）；temporal 事件/日期表协议 88/133→105/133，temporal router 额外命中的 39 道非 temporal 对照 30→33；独立 abstention verifier 门控 abs 24/30→29/30，同时 60/60 非 abs 对照保持不变。完整路由结果包含默认插件 prompt 之外的独立 verifier 调用；`EXTRACT_PROTOCOL` 已加入建议类、近义目标拒答和日期表指导。
 
+**外部验证 — LoCoMo10（冻结 v5，2026-12-23）**：分层 100 QA、同 `deepseek-v4.1-flash` reader 与 MemKernel LoCoMo judge 模板下，baseline v4 **62/100 = 62.0%**，routed v5 **61/100 = 61.0%**（0 提升、1 回退：一道 Cat5 对抗题被误路由到 preference）。LongMemEval-S 的路由增益**没有迁移到 LoCoMo**；81.8% 应按样本内结果对待。LongMemEval-V2 small 未跑（其 UI 轨迹与评分器需要独立适配）。
+
 它**不是**什么：不比模型更聪明，历史很短时不如直接全塞进去，也不擅长猜你的偏好。
 完整数字、协议和我们自己**证伪掉的**结论都在 [docs/COMPARISON.md](docs/COMPARISON.md)。
 
