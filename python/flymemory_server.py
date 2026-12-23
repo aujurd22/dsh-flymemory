@@ -631,7 +631,7 @@ def flymemory_wiki(query: str = "", limit: int = 40, compartment: str = "") -> s
 
 @mcp.tool()
 def flymemory_recall_block(query: str, budget_chars: int = 6000,
-                           per_entry_chars: int = 600, top_k: int = 25,
+                           per_entry_chars: int = 600, top_k: int = 50,
                            include_parents: bool = True,
                            parent_share: float = 0.4,
                            parent_window_s: float = 300.0,

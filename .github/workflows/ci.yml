@@ -71,6 +71,8 @@ jobs:
         run: python tests/trust_ring_test.py
       - name: Hard-literal provenance
         run: python tests/provenance_test.py
+      - name: Chunking preserves thousands separators
+        run: python tests/chunk_test.py
       - name: Endpoint resolution honours --url and the environment
         run: |
           python - <<'PY'
