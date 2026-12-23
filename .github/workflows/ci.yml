@@ -63,6 +63,12 @@ jobs:
         run: python tests/lifecycle_test.py
       - name: Merge preservation certificate
         run: python tests/merge_cert_test.py
+      - name: Complementary hit selection
+        run: python tests/diverse_test.py
+      - name: Derived components sidecar
+        run: python tests/components_test.py
+      - name: Trust boundary U > T > A
+        run: python tests/trust_ring_test.py
       - name: Endpoint resolution honours --url and the environment
         run: |
           python - <<'PY'
