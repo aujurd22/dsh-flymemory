@@ -127,6 +127,8 @@ temporal-reasoning 66.2%、preference 46.7%、abstention 80.0%。平均每题约
 严格 128KB 固定存储为 67.80%；这里是同数据、同 reader/judge 下我们更大上下文协议的准确率，
 **不是同字节预算对比**。
 
+**路由协议 v5 研究结果（2026-12-23）**：把建议/时间/事实问题路由到不同回答协议后，full-500 合并成绩 **409/500 = 81.80%**（Wilson 95% [78.18%, 84.94%]；496/500 实测，4 道按基线 PASS 假定）。组件：preference 专用模式 14/30→26/30（文本 router TP 30、FP 0）；temporal 事件/日期表协议 88/133→105/133，temporal router 额外命中的 39 道非 temporal 对照 30→33；独立 abstention verifier 门控 abs 24/30→29/30，同时 60/60 非 abs 对照保持不变。完整路由结果包含默认插件 prompt 之外的独立 verifier 调用；`EXTRACT_PROTOCOL` 已加入建议类、近义目标拒答和日期表指导。
+
 它**不是**什么：不比模型更聪明，历史很短时不如直接全塞进去，也不擅长猜你的偏好。
 完整数字、协议和我们自己**证伪掉的**结论都在 [docs/COMPARISON.md](docs/COMPARISON.md)。
 
