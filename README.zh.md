@@ -57,6 +57,8 @@ dsh-flymemory status         # 在不在跑、库在哪、里面有多少条
 | **避免冗余命中** | 命中按互补相关性排序：与已选中的条目过于相似的会被扣分，重复记忆不会挤掉不同的证据 |
 | **能看见"用了没有"** | `usegate.jsonl` 记录每个被注入的指针：展开了、又召回了、还是被取代了——记忆到底有没有用，第一次能查 |
 | **信任边界 U > T > A** | 用户通道条目（U）不会被模型条目（A）静默改写、直接被 supersede 或抢占 `state_key`；工具/auto/import 为 T |
+| **拒绝无出处字面量** | dream 蒸馏与 components 抽取会丢弃 cited source 里没有的 URL、路径、IP、端口、版本号、错误码和反引号标识；合并带保留证书 |
+| **保留数字证据与更广候选** | 分句不会拆坏千分位（`1,800` 保持完整），`flymemory_recall_block` 先在 top-50 候选池里选再按预算打包 |
 | **会自己收拾** | 每日一趟：用模型合并重复、退役过期状态、整组折叠、把文件缩小；合并必须保留数字、日期、URL 和路径 |
 
 ## 最常用的三条
@@ -107,6 +109,15 @@ Windows 上是每天 04:30 的计划任务；其它系统一行 cron：
 一句话：公开的长记忆基准（LongMemEval oracle，120 题，同一个 reader、同一个 judge）上，
 这个插件的协议是 **69.2%**，朴素检索 50.8%，而 token 只有"把整段历史塞进 prompt"的三分之一。
 和市面上常用的那个记忆库比是**平手**（58.3% vs 56.7%）。
+
+**LongMemEval-S pilot（2026-12-23）**：两个 stratified 20 题种子去重后共 38 题，同
+`deepseek-v4.1-flash` reader/judge 路径：基线 FlyMemory 读取协议 **29/38 = 76.3%**；
+修复千分位 chunk、扩大 fine 命中覆盖（top-50 / 约 5.95k 字符）、加 ±2 chunk 邻窗、
+完善日期更新与算术回答规则后 **33/38 = 86.8%**（无记忆对照 9/38 = 23.7%）。
+这是小样本 pilot，不能直接和 MemKernel 的 500 题横比；优化后的读取也更贵
+（含 extract/answer/judge 三调用约 3.7k vs 2.5k prompt tokens/题）。剩余 5 个错题：
+两类计数/聚合、两类时间题、一个历史状态题。原始行与分析见 lab workspace 的
+`lme_memkernel_eval/RESULTS.md`。
 
 它**不是**什么：不比模型更聪明，历史很短时不如直接全塞进去，也不擅长猜你的偏好。
 完整数字、协议和我们自己**证伪掉的**结论都在 [docs/COMPARISON.md](docs/COMPARISON.md)。

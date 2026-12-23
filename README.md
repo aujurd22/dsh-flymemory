@@ -60,6 +60,8 @@ Everything stays on your machine: one library file and one ledger, both under
 | **Avoids redundant hits** | hits are selected by complementary relevance: a near-duplicate of one already chosen is penalised, so repeated memories do not crowd out distinct evidence |
 | **Shows what got used** | `usegate.jsonl` records every injected pointer, whether it was expanded, recalled again, or superseded — you can finally see whether the memory is doing anything |
 | **Trust-aware updates** | user-captured entries (U) cannot be silently rewritten, superseded, or lose a `state_key` to assistant/model notes (A); tool/auto/import are T |
+| **Refuses untraceable literals** | dream distillation and component extraction drop URLs, paths, IPs, ports, versions, error codes and backticked identifiers absent from their cited source; merges carry a preservation certificate |
+| **Keeps numeric evidence intact** | sentence chunking preserves thousands separators (`1,800` stays one number), and `flymemory_recall_block` searches a top-50 candidate pool before packing the budget |
 | **Cleans up after itself** | daily pass: merge duplicates with the model, retire stale state, fold groups, shrink the file; a merge must preserve numbers, dates, URLs and paths |
 
 ## The three things you'll use most
@@ -114,6 +116,18 @@ Short version: on a public long-memory benchmark (LongMemEval oracle, 120 questi
 same reader and judge for every arm), this plugin's protocol scored **69.2%** where
 plain retrieval scored 50.8%, using about a third of the tokens that pasting the whole
 history costs. Against a widely used memory library it's a **tie** (58.3% vs 56.7%).
+
+**LongMemEval-S pilot, 2026-12-23** (38 deduplicated questions from two stratified
+20-question seeds, same `deepseek-v4.1-flash` reader/judge path as MemKernel's public
+harness): the baseline FlyMemory read protocol scored **29/38 = 76.3%**; after fixing
+thousands-separator chunking, widening fine-hit coverage (top 50 / ~5.95k chars),
+adding ±2-chunk neighborhood context, and dated-update/arithmetic answer rules it
+scored **33/38 = 86.8%** (no-memory 9/38 = 23.7%). This is a small pilot, not directly
+comparable to MemKernel's 500-question result; the optimized read also costs more
+(~3.7k vs ~2.5k prompt tokens per question across extract, answer and judge calls).
+Five errors remain: two counting/aggregation cases, two temporal cases, and one
+historical-state query. Raw rows and analysis: `lme_memkernel_eval/RESULTS.md` in the lab
+workspace.
 
 Things it is *not*: smarter than the model, better than reading everything when the
 history is short, or good at guessing your preferences. The full numbers, the protocols
