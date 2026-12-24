@@ -8,7 +8,11 @@ the FlyMemory engine so the plugin works without a separate checkout.
 - Upstream project: <https://github.com/aujurd22/flymemory>
 - License: MIT — Copyright (c) 2026 Junrong Du
 - Vendored under [`python/`](python/)
-- Synced with upstream `16bca3e` (2026-12-24). v2.1 adds original-time replay
+- Synced with upstream `bae4087` (2026-12-24). v2.2 makes the compact parity
+  recall context the default (`parity_format=True`, top_k=50; parameterizable),
+  allows restricted `source=model|auto|import` on history replay, and documents
+  fresh-holdout LoCoMo parity (60% vs old harness 57%). Upstream `mcp_v3.py`
+  matches this behavior. v2.1 added original-time replay
   (`remember(timestamp, force_new)`), budgeted local neighbor chunks in
   `recall_block` (raw top hits, cap 100, 14k context profile) and changes the
   hook default injection budget to 14000. Upstream `mcp_v3.py` carries the same
