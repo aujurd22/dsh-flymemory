@@ -8,7 +8,12 @@ the FlyMemory engine so the plugin works without a separate checkout.
 - Upstream project: <https://github.com/aujurd22/flymemory>
 - License: MIT — Copyright (c) 2026 Junrong Du
 - Vendored under [`python/`](python/)
-- Synced with upstream `c862a9d` (2026-12-24). v2.0 adds two byte-identical
+- Synced with upstream `16bca3e` (2026-12-24). v2.1 adds original-time replay
+  (`remember(timestamp, force_new)`), budgeted local neighbor chunks in
+  `recall_block` (raw top hits, cap 100, 14k context profile) and changes the
+  hook default injection budget to 14000. Upstream `mcp_v3.py` carries the same
+  v2.1 behavior; the pickle format and old data remain unchanged.
+- v2.0 added two byte-identical
   modules: `flymemory/timeline.py` (rebuildable state-version projection +
   current/initial/at-time/history resolvers, optional trust filter) and
   `flymemory/candidates.py` (append-only JSONL candidate quarantine). Upstream
