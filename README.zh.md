@@ -76,6 +76,8 @@ v2.0 把本地合成记忆实验里验证出的两个最关键机制做成正式
 
 **v2.2 全套 LoCoMo10（2026-12-24）**：全部 **1,986** QA（10对话，不抽样，v2.2默认MCP parity上下文，8并发，0 judge/harness错误）→ **1246/1986 = 62.74%**，Wilson 95% **[60.59%, 64.84%]**。分类别：Cat1 multi-hop 31.2%（88/282）、Cat2 temporal 69.8%（224/321）、Cat3 open-domain 36.5%（35/96）、Cat4 single-hop 73.0%（614/841）、Cat5 adversarial 63.9%（285/446）；对话间57.7%–70.5%。失败归因：Cat1–4的579个错误中244个是误弃答（42%），其中许多答案关键词其实已在上下文；Cat5弃答259题中256题判对，而不弃答的187题仅29题判对。优先改进：证据span核验的答/弃答协议（减少误弃答但不放松对抗门控）、多跳/计数聚合、低top_sim自适应检索（<0.45正确率52.5% vs ≥0.75 75.2%）。报告见lab workspace `locomo_v22_mcp_full/FULL1986_REPORT.md`。
 
+**v2.2 LongMemEval-S full500（2026-12-25）**：同一500题、同reader/judge/回答协议，v2.2默认parity上下文 **370/500 = 74.0%**，Wilson [69.98,77.65]，0 errors；旧 research harness v4 为 **377/500 = 75.4%**（old-only27/new-only20/both350；exact McNemar p≈0.382，不显著）。分题型：single-session-user 70/70（+2）、temporal-reasoning 90/133（+2），preference 11/30、assistant 48/56、knowledge-update 68/78、multi-session 83/133各低2–3。LongMemEval基本同水平略低1.4pp，LoCoMo fresh holdout为60% vs旧57%。报告见lab workspace `full500_v22/FULL500_V22_REPORT.md`。
+
 依据（仅合成实验机制验证，不是真实基准成绩承诺）：在本地合成更新实验里，无门控追加注意力的当前值准确率约 60%，而热槽+历史版本层达到 100%；任意中间 at-time 查询只有完整版本链+时间索引达到 100%；当后来 90% 的写入不可信时，trust-gated 热槽仍 100%，无门控“后写覆盖”掉到 42%。真实泛化请以下方 LoCoMo 外测限制为准。
 
 ## 最常用的三条
