@@ -78,6 +78,9 @@ v2.0 把本地合成记忆实验里验证出的两个最关键机制做成正式
 
 **v2.2 LongMemEval-S full500（2026-12-25）**：同一500题、同reader/judge/回答协议，v2.2默认parity上下文 **370/500 = 74.0%**，Wilson [69.98,77.65]，0 errors；旧 research harness v4 为 **377/500 = 75.4%**（old-only27/new-only20/both350；exact McNemar p≈0.382，不显著）。分题型：single-session-user 70/70（+2）、temporal-reasoning 90/133（+2），preference 11/30、assistant 48/56、knowledge-update 68/78、multi-session 83/133各低2–3。LongMemEval基本同水平略低1.4pp，LoCoMo fresh holdout为60% vs旧57%。报告见lab workspace `full500_v22/FULL500_V22_REPORT.md`。
 
+**v2.3 语义建议门控 + Advice 协议（2026-12-25）**：先做一个**语义请求门控**（不是关键词匹配；排除“X曾建议什么”这类事实回顾），LongMemEval500中32题进入“抽取用户物品/计划/约束/喜恶→生成建议”协议。完整基准结果：LongMemEval-S full500 **385/500 = 77.00%**，Wilson [73.11%,80.47%]（基线370、旧research377；配对new-only34/old-only26，p≈0.366）；preference **11/30→25/30**；gate TP29/30、FP3/470。LoCoMo full1986 **1249/1986 = 62.89%**（基线1246；gate触发17、修好3、回退0）。`EXTRACT_PROTOCOL` 顶部已加入语义请求门控并强化建议分支。注意：基准用的是独立的一次单词LLM gate + advice 协议（0 errors）；插件prompt把门控写成模型自身的语义判断，77.0%是协议结果，不能据此断言默认单次调用每题都达到。
+报告见lab workspace `full500_v22/V23_ADVICE_REPORT.md`。
+
 依据（仅合成实验机制验证，不是真实基准成绩承诺）：在本地合成更新实验里，无门控追加注意力的当前值准确率约 60%，而热槽+历史版本层达到 100%；任意中间 at-time 查询只有完整版本链+时间索引达到 100%；当后来 90% 的写入不可信时，trust-gated 热槽仍 100%，无门控“后写覆盖”掉到 42%。真实泛化请以下方 LoCoMo 外测限制为准。
 
 ## 最常用的三条
