@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "FlyMemory",
-    "description": "Long-term associative memory: 16 MCP memory tools (remember, recall, supersede, consolidate, entity state) plus automatic recall and capture hooks, served by a supervised local engine."
+    "description": "Long-term associative memory: 29 MCP memory tools with typed state timelines (current/initial/at-time/history), an append-only candidate quarantine, trust-aware updates, entity state, recall/consolidation hooks, and a supervised local engine."
   }
 }

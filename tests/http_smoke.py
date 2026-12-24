@@ -29,6 +29,9 @@ EXPECTED_TOOLS = {
     "flymemory_find_conflicts", "flymemory_insights",
     "flymemory_recall_index", "flymemory_get_memory",
     "flymemory_state_lookup", "flymemory_state_history", "flymemory_auto",
+    "flymemory_state_resolve", "flymemory_timeline_stats",
+    "flymemory_candidate_add", "flymemory_candidate_list",
+    "flymemory_candidate_drop", "flymemory_candidate_promote",
 }
 
 

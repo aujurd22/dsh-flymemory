@@ -61,6 +61,15 @@ dsh-flymemory status         # 在不在跑、库在哪、里面有多少条
 | **保留数字证据与更广候选** | 分句不会拆坏千分位（`1,800` 保持完整），`flymemory_recall_block` 先在 top-50 候选池里选再按预算打包 |
 | **会自己收拾** | 每日一趟：用模型合并重复、退役过期状态、整组折叠、把文件缩小；合并必须保留数字、日期、URL 和路径 |
 
+## v2.0：状态时间线 + 候选隔离区
+
+v2.0 把本地合成记忆实验里验证出的两个最关键机制做成正式能力，重点解决“同一事实更新多次之后怎么查、低可信写入怎么不污染主库”：
+
+- **类型化状态时间线侧车** — `flymemory_state_resolve(state_key, mode, at_time, min_trust)` 支持 `current`（最新版本）、`initial`（最早版本）、`at_time`（时间戳/日期当时有效的版本）、`history`（完整版本链）；`flymemory_timeline_stats` 查看 key 数、版本数、U/T/A 信任分布、重叠与空洞。时间线是从现有条目字段（`state_key`/`state_value`/`valid_from`/`valid_to`/`source`）重建的投影，**不修改 pickle 格式**，原有 23 个工具行为不变；`min_trust=U/T/A` 可过滤低信任版本。
+- **未验证写入的隔离区** — `flymemory_candidate_add` 把低置信/候选记忆写入 append-only JSONL 侧车（不进入召回）；`flymemory_candidate_list` / `flymemory_candidate_drop` 查看或丢弃；`flymemory_candidate_promote` 在审核后把候选转入主库，`source=auto`（信任 T），并保留候选 id 审计。未 promote 的候选永远不会被回忆；两个入口都先拒绝凭据类内容。
+
+依据（仅合成实验机制验证，不是真实基准成绩承诺）：在本地合成更新实验里，无门控追加注意力的当前值准确率约 60%，而热槽+历史版本层达到 100%；任意中间 at-time 查询只有完整版本链+时间索引达到 100%；当后来 90% 的写入不可信时，trust-gated 热槽仍 100%，无门控“后写覆盖”掉到 42%。真实泛化请以下方 LoCoMo 外测限制为准。
+
 ## 最常用的三条
 
 ```bash
@@ -164,20 +173,23 @@ temporal-reasoning 66.2%、preference 46.7%、abstention 80.0%。平均每题约
 
 ## 模型能调的工具
 
-共 23 个 MCP 工具，最常用的：
+共 29 个 MCP 工具，最常用的：
 
 `flymemory_recall_block`（按预算读）、`flymemory_recall`（排序检索）、`flymemory_remember`、
 `flymemory_supersede`（让一条事实退役）、`flymemory_state_lookup`、`flymemory_wiki`（当前真相页）、
 `flymemory_organize`（日常整理）、`flymemory_vacuum`（瘦身）、`flymemory_redact`（擦掉密钥、保留审计）、
 `flymemory_digest`、`flymemory_clusters`。
+`flymemory_state_resolve`（current/initial/at-time/history 时间线解析）、`flymemory_timeline_stats`、
+`flymemory_candidate_add/list/drop/promote`（隔离区 + 审核转正）。
 
 ## 数据放在哪
 
 ```
 $DSH_HOME/flymemory-data/
-  flymemory_v3.pkl     库（单文件）
-  usegate.jsonl        注入 → 使用 账本
-  dream.json           给 `dream` 用的免费端点 key（只在本地）
+  flymemory_v3.pkl                 库（单文件；v2.0 格式不变）
+  flymemory_v3.candidates.jsonl    追加式候选隔离事件（v2.0 新增）
+  usegate.jsonl                    注入 → 使用 账本
+  dream.json                       给 `dream` 用的免费端点 key（只在本地）
 ```
 
 ## 许可

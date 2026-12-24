@@ -64,6 +64,15 @@ Everything stays on your machine: one library file and one ledger, both under
 | **Keeps numeric evidence intact** | sentence chunking preserves thousands separators (`1,800` stays one number), and `flymemory_recall_block` searches a top-50 candidate pool before packing the budget |
 | **Cleans up after itself** | daily pass: merge duplicates with the model, retire stale state, fold groups, shrink the file; a merge must preserve numbers, dates, URLs and paths |
 
+## v2.0: state timeline + quarantine
+
+v2.0 adds the two mechanisms that the local synthetic memory study showed matter most once a fact is updated more than once:
+
+- **Versioned state timeline sidecar** — `flymemory_state_resolve(state_key, mode, at_time, min_trust)` resolves `current` (latest version), `initial` (earliest), `at_time` (version valid at a timestamp/date), or `history` (full typed chain). `flymemory_timeline_stats` reports keys, versions, trust split, overlaps and gaps. The timeline is a rebuildable projection of existing entries (`state_key`/`state_value`/`valid_from`/`valid_to`/`source`); the pickle format is unchanged and the original 23 tools keep their behaviour. Use `min_trust=U/T/A` to exclude lower-trust versions.
+- **Quarantine for unverified writes** — `flymemory_candidate_add` puts low-confidence/candidate memories in an append-only JSONL sidecar; `flymemory_candidate_list` / `flymemory_candidate_drop` inspect or discard them; `flymemory_candidate_promote` moves a reviewed candidate into the main library as `source=auto` (trust T) with the original candidate id retained in the audit. Quarantined entries are not recalled until promoted; credentials are rejected before either path.
+
+Why: in the synthetic memory lab, append-only attention over repeated updates dropped to ~60% current-value accuracy, while a gated current slot plus a separate initial/history layer reached 100%; at intermediate at-time queries only a full version chain + time index reached 100%, and trust-gated updates stayed at 100% even when 90% of later writes were untrusted (un-gated last-write-wins fell to 42%). These are synthetic mechanism validations, not a claim about real-world benchmark accuracy; the external LoCoMo check below remains the calibration reference.
+
 ## The three things you'll use most
 
 ```bash
@@ -180,21 +189,24 @@ Set in your profile's `cordis.patch.yml`, or leave the defaults:
 
 ## Tools the model can call
 
-23 MCP tools. The ones that matter most:
+29 MCP tools. The ones that matter most:
 
 `flymemory_recall_block` (budgeted read), `flymemory_recall` (ranked search),
 `flymemory_remember`, `flymemory_supersede` (retire a fact), `flymemory_state_lookup`,
 `flymemory_wiki` (current-truth page), `flymemory_organize` (housekeeping),
 `flymemory_vacuum` (shrink), `flymemory_redact` (scrub a secret, keep the audit),
 `flymemory_digest`, `flymemory_clusters`.
+`flymemory_state_resolve` (current/initial/at-time/history timeline), `flymemory_timeline_stats`,
+`flymemory_candidate_add/list/drop/promote` (quarantine + review).
 
 ## Data layout
 
 ```
 $DSH_HOME/flymemory-data/
-  flymemory_v3.pkl     the library (single file)
-  usegate.jsonl        injection → use ledger
-  dream.json           optional free-endpoint keys for `dream` (local only)
+  flymemory_v3.pkl                the library (single file; format unchanged in v2.0)
+  flymemory_v3.candidates.jsonl   append-only quarantine events (new in v2.0)
+  usegate.jsonl                   injection → use ledger
+  dream.json                      optional free-endpoint keys for `dream` (local only)
 ```
 
 ## License

@@ -8,17 +8,18 @@ the FlyMemory engine so the plugin works without a separate checkout.
 - Upstream project: <https://github.com/aujurd22/flymemory>
 - License: MIT — Copyright (c) 2026 Junrong Du
 - Vendored under [`python/`](python/)
-- Synced with upstream `7328000` (2026-10-29). Since the previous sync point the
-  engine changed in one place: `v3.py` now canonicalises `state_key`
+- Synced with upstream `c862a9d` (2026-12-24). v2.0 adds two byte-identical
+  modules: `flymemory/timeline.py` (rebuildable state-version projection +
+  current/initial/at-time/history resolvers, optional trust filter) and
+  `flymemory/candidates.py` (append-only JSONL candidate quarantine). Upstream
+  `mcp_v3.py` gained the same six MCP tools (`flymemory_state_resolve`,
+  `flymemory_timeline_stats`, `flymemory_candidate_add/list/drop/promote`); the
+  DSH server keeps its configurable paths and adds the same tools. Existing
+  `v3.py` lifecycle/trust/dedup code and the pickle format are unchanged —
+  timeline is derived, never a second source of truth.
+- Earlier sync: upstream `7328000` (2026-10-29) canonicalised `state_key`
   (`strip() + casefold()`) at the public entry point before dedup and the I1
-  active-unique rule. The fix was first written here, then ported upstream
-  (`1c1c056`), so the file is byte-identical again. Verified on the public path:
-  three writes as `user.phone` / `User.Phone` / `user.phone ` leave one active
-  state, `state_lookup` returns the newest value, and `state_history` keeps the
-  three-entry chain.
-- `mcp_v3.py`, `hook_auto.py`, `hook_compact.py`, `clusters.py` and
-  `maintenance.py` did not change since the previous sync point; the three
-  adapted files keep their documented differences.
+  active-unique rule (upstream `1c1c056`).
 - Upstream also adopted two things this project raised: `flymemory/facts.db` is
   now gitignored (`86fab3e`), and the P-USEGATE verdict was recorded with the
   same reading we acted on (`581e3f7`).
@@ -38,6 +39,8 @@ the FlyMemory engine so the plugin works without a separate checkout.
 | `python/flymemory/memory_store.py` | `flymemory/memory_store.py` |
 | `python/flymemory/__init__.py` | `flymemory/__init__.py` |
 | `python/flymemory/clusters.py` | `flymemory/clusters.py` |
+| `python/flymemory/timeline.py` | `flymemory/timeline.py` |
+| `python/flymemory/candidates.py` | `flymemory/candidates.py` |
 
 `clusters.py` is an experimental module upstream keeps deliberately outside the
 recall path (its own docstring says so); nothing in this plugin imports it. It is

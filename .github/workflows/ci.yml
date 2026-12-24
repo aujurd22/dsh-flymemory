@@ -73,6 +73,10 @@ jobs:
         run: python tests/provenance_test.py
       - name: Chunking preserves thousands separators
         run: python tests/chunk_test.py
+      - name: State timeline resolvers
+        run: python tests/timeline_test.py
+      - name: Candidate quarantine store
+        run: python tests/candidates_test.py
       - name: Endpoint resolution honours --url and the environment
         run: |
           python - <<'PY'
