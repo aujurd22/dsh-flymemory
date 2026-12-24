@@ -70,6 +70,8 @@ v2.0 把本地合成记忆实验里验证出的两个最关键机制做成正式
 
 **真实 LoCoMo10 MCP pilot（2026-12-24）**：与外部验证完全同一批 seed42 分层 100 QA，使用 v2.0 默认 raw 路径（`flymemory_remember` 入库 sessions → `flymemory_recall_block` 检索 → 同 `deepseek-v4.1-flash` reader 与 LoCoMo judge）得 **34/100 = 34.0%**（Wilson 95% [25.5%, 43.7%]；0 judge 错误、0 空检索）。这明显低于旧 research harness 同题 62%；抽查发现 `recall_block` 默认打包约 22 条碎片短发言（2.4k 字符），缺少完整 session/邻窗连贯上下文。标准 LoCoMo 没有结构化 `state_key`，所以它测的是默认 raw 记忆路径，不是新 timeline resolver 的效果。机制端到端已 48/48 通过，但默认 raw 检索在真实 LoCoMo 上仍不具竞争力；详见 lab workspace `locomo_v2_mcp/LOCOMO_V2_MCP_REPORT.md`。
 
+**v2.1 恢复（2026-12-24）**：同一 seed42 LoCoMo100，保留原始 timestamp + `force_new`、逐 turn 带日期/speaker 文本、修复 `recall_block` 邻窗（raw top hits ±2 chunks、同 session 批次）、top_k100 与 14k/900/parent0.30/neighbor0.12 上下文配置。纯检索 + 旧回答协议达 **56/100 = 56.0%**（原34%）；通用回答协议 v3.1 达 **59/100**；再经多候选（v2/v3/v3.1/v3.2）verifier/selector 达 **63/100 = 63.0%**，Wilson 95% [53.2%,71.8%]（注意：仅比旧62%多1题、CI重叠，不是稳健领先；63%依赖评估层多候选 verifier 和多次 reader 调用，不是单次自动收益；纯检索修复尚未达旧62%）。完整报告见 lab workspace `locomo_v2_mcp/V21_RECOVERY_REPORT.md`。
+
 依据（仅合成实验机制验证，不是真实基准成绩承诺）：在本地合成更新实验里，无门控追加注意力的当前值准确率约 60%，而热槽+历史版本层达到 100%；任意中间 at-time 查询只有完整版本链+时间索引达到 100%；当后来 90% 的写入不可信时，trust-gated 热槽仍 100%，无门控“后写覆盖”掉到 42%。真实泛化请以下方 LoCoMo 外测限制为准。
 
 ## 最常用的三条
