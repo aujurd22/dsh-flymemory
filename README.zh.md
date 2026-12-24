@@ -74,6 +74,8 @@ v2.0 把本地合成记忆实验里验证出的两个最关键机制做成正式
 
 **v2.2 全新 holdout 验证（2026-12-24）**：从1,886道从未参与调参的 LoCoMo QA 中全新分层冻结 holdout100（seed777），经真实 MCP 服务运行：v2.1 fine100 配置只有50%；复杂 v3.1/v3.2 协议45/51%；多候选 verifier 53%——之前的63%带乐观偏差。把插件默认上下文改成紧凑 **parity 格式**（fine top50 使用原始日期标签 → 3个session parent 各首1500字符 → raw top2 hits ±2邻居，按预算缩放）并用 `source=import` 回放历史，fresh holdout 提升到 **60/100 = 60.0%**，Wilson [50.2%,69.1%]，同 holdout 旧 research harness 为 **57%**（配对 old-only5 / new-only8；+3不显著）。有效改进是上下文组织，不是多加 verifier 调用。默认已改为 `parity_format=True, top_k=50`；v2.1 未泛化的 prompt 追加规则已撤销。完整报告见 lab workspace `locomo_v2_mcp/V22_HOLDOUT_REPORT.md`。
 
+**v2.2 全套 LoCoMo10（2026-12-24）**：全部 **1,986** QA（10对话，不抽样，v2.2默认MCP parity上下文，8并发，0 judge/harness错误）→ **1246/1986 = 62.74%**，Wilson 95% **[60.59%, 64.84%]**。分类别：Cat1 multi-hop 31.2%（88/282）、Cat2 temporal 69.8%（224/321）、Cat3 open-domain 36.5%（35/96）、Cat4 single-hop 73.0%（614/841）、Cat5 adversarial 63.9%（285/446）；对话间57.7%–70.5%。失败归因：Cat1–4的579个错误中244个是误弃答（42%），其中许多答案关键词其实已在上下文；Cat5弃答259题中256题判对，而不弃答的187题仅29题判对。优先改进：证据span核验的答/弃答协议（减少误弃答但不放松对抗门控）、多跳/计数聚合、低top_sim自适应检索（<0.45正确率52.5% vs ≥0.75 75.2%）。报告见lab workspace `locomo_v22_mcp_full/FULL1986_REPORT.md`。
+
 依据（仅合成实验机制验证，不是真实基准成绩承诺）：在本地合成更新实验里，无门控追加注意力的当前值准确率约 60%，而热槽+历史版本层达到 100%；任意中间 at-time 查询只有完整版本链+时间索引达到 100%；当后来 90% 的写入不可信时，trust-gated 热槽仍 100%，无门控“后写覆盖”掉到 42%。真实泛化请以下方 LoCoMo 外测限制为准。
 
 ## 最常用的三条
