@@ -68,6 +68,8 @@ v2.0 把本地合成记忆实验里验证出的两个最关键机制做成正式
 - **类型化状态时间线侧车** — `flymemory_state_resolve(state_key, mode, at_time, min_trust)` 支持 `current`（最新版本）、`initial`（最早版本）、`at_time`（时间戳/日期当时有效的版本）、`history`（完整版本链）；`flymemory_timeline_stats` 查看 key 数、版本数、U/T/A 信任分布、重叠与空洞。时间线是从现有条目字段（`state_key`/`state_value`/`valid_from`/`valid_to`/`source`）重建的投影，**不修改 pickle 格式**，原有 23 个工具行为不变；`min_trust=U/T/A` 可过滤低信任版本。
 - **未验证写入的隔离区** — `flymemory_candidate_add` 把低置信/候选记忆写入 append-only JSONL 侧车（不进入召回）；`flymemory_candidate_list` / `flymemory_candidate_drop` 查看或丢弃；`flymemory_candidate_promote` 在审核后把候选转入主库，`source=auto`（信任 T），并保留候选 id 审计。未 promote 的候选永远不会被回忆；两个入口都先拒绝凭据类内容。
 
+**真实 LoCoMo10 MCP pilot（2026-12-24）**：与外部验证完全同一批 seed42 分层 100 QA，使用 v2.0 默认 raw 路径（`flymemory_remember` 入库 sessions → `flymemory_recall_block` 检索 → 同 `deepseek-v4.1-flash` reader 与 LoCoMo judge）得 **34/100 = 34.0%**（Wilson 95% [25.5%, 43.7%]；0 judge 错误、0 空检索）。这明显低于旧 research harness 同题 62%；抽查发现 `recall_block` 默认打包约 22 条碎片短发言（2.4k 字符），缺少完整 session/邻窗连贯上下文。标准 LoCoMo 没有结构化 `state_key`，所以它测的是默认 raw 记忆路径，不是新 timeline resolver 的效果。机制端到端已 48/48 通过，但默认 raw 检索在真实 LoCoMo 上仍不具竞争力；详见 lab workspace `locomo_v2_mcp/LOCOMO_V2_MCP_REPORT.md`。
+
 依据（仅合成实验机制验证，不是真实基准成绩承诺）：在本地合成更新实验里，无门控追加注意力的当前值准确率约 60%，而热槽+历史版本层达到 100%；任意中间 at-time 查询只有完整版本链+时间索引达到 100%；当后来 90% 的写入不可信时，trust-gated 热槽仍 100%，无门控“后写覆盖”掉到 42%。真实泛化请以下方 LoCoMo 外测限制为准。
 
 ## 最常用的三条
